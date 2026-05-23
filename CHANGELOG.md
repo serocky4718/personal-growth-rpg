@@ -10,6 +10,13 @@
 
 ## 2026-05-23
 
+- Added: 创建公开 GitHub 仓库 `https://github.com/serocky4718/personal-growth-rpg`。
+- Changed: `TASKS.md` 与 `HANDOFF.md` 更新为 GitHub 上传完成状态。
+- Changed: `PRD_CURRENT.md` 切换到 `post-github-ready`。
+- Risk: 远程仓库已公开，后续新增文件仍需继续避免提交隐私数据。
+
+## 2026-05-23
+
 - Added: 新增 `BACKLOG.md`，用于保存未来候选事项。
 - Added: 新增 `docs/archive/v0.1.0/`，归档 v0.1.0 的任务、交接和当前状态快照。
 - Added: 新增 `docs/prd/v0.2.0/prd.md`，规划身体数据与 CLI/Agent 文件接口。
