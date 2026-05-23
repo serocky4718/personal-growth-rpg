@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "bodyMetrics": [
+    { "id": "weight", "name": "体重", "unit": "kg", "enabled": true, "order": 10, "targetValue": null },
+    { "id": "waist", "name": "腰围", "unit": "cm", "enabled": true, "order": 20, "targetValue": null },
+    { "id": "hips", "name": "臀围", "unit": "cm", "enabled": true, "order": 30, "targetValue": null },
+    { "id": "chest", "name": "胸围", "unit": "cm", "enabled": true, "order": 40, "targetValue": null },
+    { "id": "shoulder", "name": "肩宽", "unit": "cm", "enabled": true, "order": 50, "targetValue": null },
+    { "id": "thigh", "name": "大腿围", "unit": "cm", "enabled": true, "order": 60, "targetValue": null },
+    { "id": "calf", "name": "小腿围", "unit": "cm", "enabled": true, "order": 70, "targetValue": null },
+    { "id": "bodyFat", "name": "体脂率", "unit": "%", "enabled": true, "order": 80, "targetValue": null }
+  ]
+}

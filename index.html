@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="个人成长系统">
+    <section class="phone-frame">
+      <header class="hero-panel">
+        <div>
+          <p class="eyebrow">Personal Growth RPG</p>
+          <h1>个人成长系统</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="openTaskButton" type="button" aria-label="新增任务">+</button>
+          <button class="icon-button" id="openSkillButton" type="button" aria-label="技能书编辑器">技</button>
+        </div>
+      </header>
+
+      <section class="player-card" aria-label="个人参数面板">
+        <div class="player-topline">
+          <div>
+            <p class="label">当前角色</p>
+            <h2><span id="playerLevel">Lv. 1</span> <span id="playerTitle">初入修行者</span></h2>
+          </div>
+          <div class="streak-badge">
+            <span id="streakDays">0</span>
+            <small>连续次数</small>
+          </div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-head">
+            <span>等级经验</span>
+            <strong id="xpText">0 / 100 XP</strong>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div class="meter-fill" id="xpFill"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article>
+            <span class="stat-label">今日完成</span>
+            <strong id="todayCompleted">0</strong>
+            <small>任务</small>
+          </article>
+          <article>
+            <span class="stat-label">技能书</span>
+            <strong id="skillCount">0</strong>
+            <small>本</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-section" aria-label="人物数值面板">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Character Stats</p>
+            <h2>人物数值</h2>
+          </div>
+          <button class="small-button" id="resetDataButton" type="button">重置</button>
+        </div>
+        <div class="attribute-grid" id="attributeGrid"></div>
+      </section>
+
+      <section class="panel-section" aria-label="技能书列表">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Skill Books</p>
+            <h2>技能书</h2>
+          </div>
+          <button class="small-button" id="openSkillButtonInline" type="button">编辑</button>
+        </div>
+        <div class="skill-list" id="skillList"></div>
+      </section>
+
+      <section class="panel-section" id="bodyMetricsSection" aria-label="身体数据">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Body Metrics</p>
+            <h2>身体数据</h2>
+          </div>
+          <div class="header-actions">
+            <button class="small-button" id="openRecordButton" type="button">记录</button>
+            <button class="small-button" id="openMetricMgmtButton" type="button">管理</button>
+          </div>
+        </div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div class="records-list" id="recordsList">
+          <div class="records-head">
+            <h3>最近记录</h3>
+          </div>
+          <div id="recordsListContent"></div>
+        </div>
+      </section>
+
+      <nav class="task-tabs" aria-label="任务类型">
+        <button class="tab-button active" type="button" data-tab="daily">日常</button>
+        <button class="tab-button" type="button" data-tab="main">主线</button>
+        <button class="tab-button" type="button" data-tab="side">支线</button>
+      </nav>
+
+      <section class="quest-list" id="taskList" aria-label="任务列表"></section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <section class="modal-card reward-card">
+      <p class="eyebrow">Quest Clear</p>
+      <h2 id="rewardTitle">任务完成！</h2>
+      <p class="reward-task" id="rewardTaskName"></p>
+      <div class="reward-lines" id="rewardLines"></div>
+      <button class="primary-button" id="closeRewardButton" type="button">继续</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <form class="modal-card task-form" id="taskForm">
+      <div class="modal-header">
+        <h2 id="taskModalTitle">新增任务</h2>
+        <button class="ghost-button" id="closeTaskButton" type="button" aria-label="关闭">x</button>
+      </div>
+
+      <label>
+        任务名称
+        <input id="taskTitleInput" type="text" placeholder="例如：晨间拉伸 10 分钟" maxlength="28" required>
+      </label>
+
+      <fieldset>
+        <legend>任务类型</legend>
+        <div class="segmented">
+          <label><input type="radio" name="taskType" value="daily" checked> 日常</label>
+          <label><input type="radio" name="taskType" value="main"> 主线</label>
+          <label><input type="radio" name="taskType" value="side"> 支线</label>
+        </div>
+      </fieldset>
+
+      <label>
+        经验奖励
+        <input id="taskXpInput" type="number" min="5" max="300" step="5" value="20" required>
+      </label>
+
+      <label>
+        关联技能书
+        <select id="taskSkillSelect" required></select>
+      </label>
+
+      <button class="primary-button" type="submit">保存任务</button>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <form class="modal-card task-form" id="skillForm">
+      <div class="modal-header">
+        <h2 id="skillModalTitle">技能书编辑器</h2>
+        <button class="ghost-button" id="closeSkillButton" type="button" aria-label="关闭">x</button>
+      </div>
+
+      <label>
+        技能书名称
+        <input id="skillNameInput" type="text" placeholder="例如：体能修炼手册" maxlength="18" required>
+      </label>
+
+      <label>
+        对应人物数值
+        <select id="skillAttributeSelect" required>
+          <option value="strength">力量</option>
+          <option value="stamina">耐力</option>
+          <option value="focus">专注</option>
+          <option value="discipline">自律</option>
+          <option value="recovery">恢复</option>
+          <option value="wisdom">悟性</option>
+        </select>
+      </label>
+
+      <label>
+        简短说明
+        <input id="skillDescInput" type="text" placeholder="这个技能书用来培养什么能力" maxlength="42">
+      </label>
+
+      <button class="primary-button" type="submit">保存技能书</button>
+      <div class="editor-list" id="skillEditorList"></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="recordModal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
+    <form class="modal-card task-form" id="recordForm">
+      <div class="modal-header">
+        <h2 id="recordModalTitle">记录身体数据</h2>
+        <button class="ghost-button" id="closeRecordButton" type="button" aria-label="关闭">x</button>
+      </div>
+      <div class="record-form-grid">
+        <label>
+          指标
+          <select id="recordMetricSelect" required></select>
+        </label>
+        <div class="record-form-row-split">
+          <label>
+            日期
+            <input id="recordDateInput" type="date" required>
+          </label>
+          <label>
+            数值
+            <input id="recordValueInput" type="number" step="0.1" min="0" placeholder="例如: 72.5" required>
+          </label>
+        </div>
+        <label>
+          备注
+          <input id="recordNoteInput" type="text" placeholder="可选，例如：晨起空腹" maxlength="60">
+        </label>
+      </div>
+      <button class="primary-button" type="submit" style="margin-top: 14px;">保存记录</button>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="metricMgmtModal" role="dialog" aria-modal="true" aria-labelledby="metricMgmtModalTitle">
+    <div class="modal-card task-form" id="metricMgmtContent">
+      <div class="modal-header">
+        <h2 id="metricMgmtModalTitle">指标管理</h2>
+        <button class="ghost-button" id="closeMetricMgmtButton" type="button" aria-label="关闭">x</button>
+      </div>
+      <div class="metric-mgmt-list" id="metricMgmtList"></div>
+      <form id="metricForm">
+        <div class="metric-form-row">
+          <input id="metricIdInput" type="text" placeholder="ID 例如: weight" maxlength="24" pattern="[a-zA-Z0-9-]+" required>
+          <input id="metricNameInput" type="text" placeholder="名称 例如: 体重" maxlength="12" required>
+          <input id="metricUnitInput" type="text" placeholder="单位 例如: kg" maxlength="6" required>
+        </div>
+        <input id="metricTargetInput" type="number" step="0.1" placeholder="目标值（可选）" style="width:100%;min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;color:var(--text);background:rgba(255,255,255,0.06);margin-top:8px;">
+        <button class="primary-button" type="submit" style="margin-top: 8px;">保存指标</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
